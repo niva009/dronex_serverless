@@ -1,6 +1,14 @@
 import nodemailer from "nodemailer";
 
 export default async function handler(req, res) {
+  res.setHeader("Access-Control-Allow-Origin", "*"); 
+  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+
+  if (req.method === "OPTIONS") {
+    return res.status(200).end();
+  }
+
   if (req.method !== "POST") {
     return res.status(405).json({ message: "Method not allowed" });
   }
@@ -11,7 +19,7 @@ export default async function handler(req, res) {
     const transporter = nodemailer.createTransport({
       service: "gmail",
       auth: {
-        user: process.env.EMAIL_USER, 
+        user: process.env.EMAIL_USER,
         pass: process.env.EMAIL_PASS,
       },
     });
@@ -59,8 +67,8 @@ export default async function handler(req, res) {
     `;
 
     const info = await transporter.sendMail({
-      from: `"Dronex 360" <${process.env.EMAIL_USER}>`,
-      to: "hello@dronex-360.com", 
+      from: `"Dronex360" <${process.env.EMAIL_USER}>`,
+      to: "hello@dronex-360.com",
       subject: "Dronex360 Enquiry",
       html,
     });
