@@ -18,13 +18,15 @@ export default async function handler(req, res) {
   const { name, email, phone_number } = req.body;
 
   try {
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
-      },
-    });
+  let transporter = nodemailer.createTransport({
+  host: "smtp.hostinger.com",   
+  port: 465,                   
+  secure: true,                
+  auth: {
+    user: process.env.EMAIL_USER,   
+    pass: process.env.EMAIL_PASS,   
+  },
+});
 
     const html = `
       <table width="100%" cellspacing="0" cellpadding="0" style="background:#f9f9f9; padding:20px;">
